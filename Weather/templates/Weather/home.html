@@ -1,0 +1,57 @@
+```django
+{% extends "Weather/base.html" %}
+
+{% block title %}Home{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="card border-0 shadow-lg rounded-5 overflow-hidden">
+
+                <div class="card-body text-center py-5 px-4">
+
+                    <div class="mb-4">
+                        <i class="bi bi-cloud-sun-fill text-warning"
+                           style="font-size: 5rem;"></i>
+                    </div>
+
+                    <h1 class="display-3 fw-bold text-primary mb-3">
+                        Welcome to Weather App
+                    </h1>
+
+                    <p class="lead text-secondary mb-4">
+                        Check the weather and explore weather information
+                        for your favorite cities.
+                    </p>
+
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+
+                        <a href="{% url 'weather_form' %}"
+                           class="btn btn-warning btn-lg rounded-pill px-4">
+                            <i class="bi bi-search me-2"></i>
+                            Search Weather
+                        </a>
+
+                        <a href="{% url 'weather_information' %}"
+                           class="btn btn-outline-primary btn-lg rounded-pill px-4">
+                            <i class="bi bi-clouds me-2"></i>
+                            View Weather
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}
+```

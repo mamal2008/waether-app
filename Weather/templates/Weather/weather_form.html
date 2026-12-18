@@ -1,0 +1,41 @@
+{% extends "Weather/base.html" %}
+
+{% block title %}Weather Form{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card shadow border-0 rounded-4">
+
+                <div class="card-header bg-dark text-white text-center py-3 rounded-top-4">
+                    <h4 class="mb-0">Weather Information</h4>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form action="" method="post">
+                        {% csrf_token %}
+
+                        {{ form.as_p }}
+
+                        <div class="d-grid mt-4">
+                            <input type="submit"
+                                   value="Search Weather"
+                                   class="btn btn-warning btn-lg rounded-3">
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}

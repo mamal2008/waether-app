@@ -1,0 +1,73 @@
+{% extends "Weather/base.html" %}
+
+{% block title %}weather_information{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    {% if all_weathers %}
+
+    <div class="table-responsive shadow rounded">
+        <table class="table table-striped table-hover table-bordered text-center align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>id_city</th>
+                    <th>name</th>
+                    <th>temp</th>
+                    <th>humidity</th>
+                    <th>description</th>
+                    <th>time</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for i in all_weathers %}
+                <tr>
+                    <td>{{ i.id_city }}</td>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.temp }}</td>
+                    <td>{{ i.humidity }}</td>
+                    <td>{{ i.description }}</td>
+                    <td>{{ i.date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% elif filter_result %}
+
+    <div class="table-responsive shadow rounded">
+        <table class="table table-striped table-hover table-bordered text-center align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>id_city</th>
+                    <th>name</th>
+                    <th>temp</th>
+                    <th>humidity</th>
+                    <th>description</th>
+                    <th>time</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for i in filter_result %}
+                <tr>
+                    <td>{{ i.id_city }}</td>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.temp }}</td>
+                    <td>{{ i.humidity }}</td>
+                    <td>{{ i.description }}</td>
+                    <td>{{ i.date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock content %}
