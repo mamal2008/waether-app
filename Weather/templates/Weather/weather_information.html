@@ -17,6 +17,7 @@
                     <th>temp</th>
                     <th>humidity</th>
                     <th>description</th>
+                    <th>icon</th>
                     <th>time</th>
                 </tr>
             </thead>
@@ -29,6 +30,10 @@
                     <td>{{ i.temp }}</td>
                     <td>{{ i.humidity }}</td>
                     <td>{{ i.description }}</td>
+                    <td>
+                        <img src="https://openweathermap.org/img/wn/{{ i.icon }}@2x.png"
+                            alt="Weather Icon">
+                    </td>
                     <td>{{ i.date }}</td>
                 </tr>
                 {% endfor %}
@@ -47,6 +52,7 @@
                     <th>temp</th>
                     <th>humidity</th>
                     <th>description</th>
+                    <th>icon</th>
                     <th>time</th>
                 </tr>
             </thead>
@@ -59,14 +65,41 @@
                     <td>{{ i.temp }}</td>
                     <td>{{ i.humidity }}</td>
                     <td>{{ i.description }}</td>
+                    <td>
+                        <img src="https://openweathermap.org/img/wn/{{ i.icon }}@2x.png"
+                            alt="Weather Icon">
+                    </td>
                     <td>{{ i.date }}</td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
+{% else %}
+    <div class="container mt-5">
+        <div class="card border-0 shadow-lg rounded-4 text-center mx-auto"
+             style="max-width: 500px;">
+            <div class="card-body p-5">
+                <i class="bi bi-cloud-slash text-danger display-1"></i>
 
-    {% endif %}
+                <h3 class="text-danger fw-bold mt-3">
+                    Oops! City Not Found
+                </h3>
+
+                <p class="text-muted mt-3 mb-4">
+                    We couldn't find this city. Please check the name and try again.
+                </p>
+
+                <a href="{% url 'weather_form' %}"
+                   class="btn btn-primary rounded-pill px-4">
+                    <i class="bi bi-search me-2"></i>
+                    Try Again
+                </a>
+            </div>
+        </div>
+    </div>
+{% endif %}
+
 
 </div>
 
