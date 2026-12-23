@@ -4,43 +4,127 @@
 
 {% block content %}
 
-<div class="container mt-5">
+<div class="container py-5">
 
     <div class="row justify-content-center">
-        <div class="col-lg-10">
+        <div class="col-xl-10">
 
             <div class="card border-0 shadow-lg rounded-5 overflow-hidden">
 
-                <div class="card-body text-center py-5 px-4">
+                <div class="card-body text-center py-5 px-4 px-md-5"
+                     style="background: linear-gradient(135deg, #ffffff, #eff6ff);">
 
+                    <!-- Weather Icon -->
                     <div class="mb-4">
-                        <i class="bi bi-cloud-sun-fill text-warning"
-                           style="font-size: 5rem;"></i>
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle shadow-sm"
+                             style="width: 130px; height: 130px; background: linear-gradient(135deg, #fef3c7, #fde68a);">
+
+                            <i class="bi bi-cloud-sun-fill text-warning"
+                               style="font-size: 5rem;"></i>
+
+                        </div>
                     </div>
 
-                    <h1 class="display-3 fw-bold text-primary mb-3">
+                    <!-- Title -->
+                    <h1 class="display-4 fw-bold text-primary mb-3">
                         Welcome to Weather App
                     </h1>
 
-                    <p class="lead text-secondary mb-4">
+                    <p class="lead text-secondary mx-auto mb-5"
+                       style="max-width: 650px;">
                         Check the weather and explore weather information
                         for your favorite cities.
                     </p>
 
-                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <!-- Weather Buttons -->
+                    <div class="row g-4 justify-content-center">
 
-                        <a href="{% url 'weather_form' %}"
-                           class="btn btn-warning btn-lg rounded-pill px-4">
-                            <i class="bi bi-search me-2"></i>
-                            Search Weather
-                        </a>
+                        <!-- Current Weather -->
+                        <div class="col-md-6">
+                            <div class="p-4 rounded-4 shadow-sm h-100 bg-white border">
 
-                        <a href="{% url 'weather_information' %}"
-                           class="btn btn-outline-primary btn-lg rounded-pill px-4">
-                            <i class="bi bi-clouds me-2"></i>
-                            View Weather
-                        </a>
+                                <div class="mb-3">
+                                    <i class="bi bi-cloud-sun-fill text-warning fs-1"></i>
 
+                                    <h4 class="fw-bold text-dark mt-2">
+                                        Current Weather
+                                    </h4>
+
+                                    <p class="text-muted small mb-4">
+                                        Search and view current weather information.
+                                    </p>
+                                </div>
+
+                                <div class="d-grid gap-2">
+
+                                    <a href="{% url 'weather_form' %}"
+                                       class="btn btn-primary btn-lg rounded-3 fw-semibold">
+
+                                        <i class="bi bi-search me-2"></i>
+                                        Search Weather
+
+                                    </a>
+
+                                    <a href="{% url 'weather_information' %}"
+                                       class="btn btn-primary btn-lg rounded-3 fw-semibold">
+
+                                        <i class="bi bi-info-circle me-2"></i>
+                                        View Weather
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Five Days Weather -->
+                        <div class="col-md-6">
+                            <div class="p-4 rounded-4 shadow-sm h-100 bg-white border">
+
+                                <div class="mb-3">
+                                    <i class="bi bi-calendar-week-fill text-primary fs-1"></i>
+
+                                    <h4 class="fw-bold text-dark mt-2">
+                                        5 Days Forecast
+                                    </h4>
+
+                                    <p class="text-muted small mb-4">
+                                        Search and view five-day weather forecasts.
+                                    </p>
+                                </div>
+
+                                <div class="d-grid gap-2">
+
+                                    <a href="{% url 'weather_info_5_days' %}"
+                                       class="btn btn-primary btn-lg rounded-3 fw-semibold">
+
+                                        <i class="bi bi-search me-2"></i>
+                                        Search Weather 5 days
+
+                                    </a>
+
+                                    <a href="{% url 'weather_information_5_days' %}"
+                                       class="btn btn-primary btn-lg rounded-3 fw-semibold">
+
+                                        <i class="bi bi-info-circle me-2"></i>
+                                        View Weather 5 days
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="mt-5 pt-4 border-top">
+                        <p class="text-muted mb-0 small">
+                            <i class="bi bi-cloud-check me-1"></i>
+                            Your weather information, all in one place.
+                        </p>
                     </div>
 
                 </div>

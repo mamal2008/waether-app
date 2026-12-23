@@ -7,7 +7,7 @@
                 {% if message.tags == "success" %}
                     <i class="bi bi-check-circle-fill fs-5"></i>
                 {% elif message.tags == "error" %}
-                    <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
                 {% elif message.tags == "warning" %}
                     <i class="bi bi-exclamation-circle-fill fs-5"></i>
                 {% else %}

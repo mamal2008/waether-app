@@ -1,36 +1,96 @@
 {% extends "Weather/base.html" %}
 
-{% block title %}Weather Form{% endblock title %}
+{% block title %}Weather Search{% endblock title %}
 
 {% block content %}
 
-<div class="container mt-5">
+<div class="container py-5">
 
     <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5">
+        <div class="col-md-8 col-lg-6">
 
-            <div class="card shadow border-0 rounded-4">
+            <div class="card border-0 shadow-lg rounded-5 overflow-hidden">
 
-                <div class="card-header bg-dark text-white text-center py-3 rounded-top-4">
-                    <h4 class="mb-0">Weather Information</h4>
+                <!-- Card Header -->
+                <div class="card-header border-0 text-white text-center py-4"
+                     style="background: linear-gradient(135deg, #1e3a8a, #2563eb);">
+
+                    <div class="mb-3">
+                        <i class="bi bi-cloud-sun-fill"
+                           style="font-size: 4rem; color: #facc15;"></i>
+                    </div>
+
+                    <h2 class="fw-bold mb-2">
+                        Explore the Weather
+                    </h2>
+
+                    <p class="mb-0 text-white-50">
+                        Discover weather information for your favorite city
+                    </p>
+
                 </div>
 
-                <div class="card-body p-4">
+                <!-- Card Body -->
+                <div class="card-body p-4 p-md-5"
+                     style="background: linear-gradient(135deg, #ffffff, #eff6ff);">
 
+                    <div class="text-center mb-4">
+
+                        <h4 class="fw-bold text-dark">
+                            Enter Your City
+                        </h4>
+
+                        <p class="text-muted">
+                            Find current weather and five-day forecasts.
+                        </p>
+
+                    </div>
+
+                    <!-- Search Form -->
                     <form action="" method="post">
                         {% csrf_token %}
 
-                        {{ form.as_p }}
+                        <div class="mb-4">
+                            {{ form.as_p }}
+                        </div>
 
-                        <div class="d-grid mt-4">
-                            <input type="submit"
-                                   value="Search Weather"
-                                   class="btn btn-warning btn-lg rounded-3">
+                        <div class="d-grid">
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg rounded-4 py-3 fw-bold shadow-sm">
+
+                                <i class="bi bi-search me-2"></i>
+                                Search Weather
+
+                            </button>
                         </div>
 
                     </form>
 
+                    <!-- Information -->
+                    <div class="mt-4 pt-3 border-top">
+
+                        <div class="row text-center g-3">
+
+                            <div class="col-6">
+                                <i class="bi bi-cloud-sun text-warning fs-3"></i>
+                                <p class="small text-muted mb-0 mt-2">
+                                    Current Weather
+                                </p>
+                            </div>
+
+                            <div class="col-6">
+                                <i class="bi bi-calendar-week text-primary fs-3"></i>
+                                <p class="small text-muted mb-0 mt-2">
+                                    5 Days Forecast
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
+
             </div>
 
         </div>
